@@ -1,0 +1,55 @@
+{
+  "name": "youtube-analyzer-app",
+  "version": "1.0.0",
+  "description": "YouTube 분석 도구",
+  "main": "main.js",
+  "build": {
+    "appId": "com.youtube.analyzer",
+    "productName": "YouTube분석도구",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "files": [
+      "**/*",
+      "!config.json",
+      "!password.json",
+      "!search-history.json",
+      "!saved-videos.json",
+      "!favorite-channels.json"
+    ],
+    "extraResources": [
+      {
+        "from": "yt-dlp.exe",
+        "to": "yt-dlp.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "verifyUpdateCodeSignature": false,
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": false
+    }
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "@distube/ytdl-core": "^4.16.12",
+    "node-fetch": "^2.7.0",
+    "xml2js": "^0.6.2",
+    "youtube-transcript": "^1.2.1",
+    "yt-dlp-exec": "^1.0.2"
+  }
+}
